@@ -4,5 +4,6 @@ cd "$(dirname "$0")/.."
 O=$(realpath -m "${1:-build/verify}")
 rm -rf "$O"; mkdir -p "$O"
 verilator --binary --assert -Wall -Wno-DECLFILENAME -Wno-UNUSEDSIGNAL -Mdir "$O/obj" --top-module wb_bridge_tb rtl/wb_xirang_bridge.sv htest/wb_bridge_tb.sv
+verilator --lint-only -Wall rtl/litex_csr_bank.sv
 "$O/obj/Vwb_bridge_tb" | tee "$O/verify.log"
 grep -q '^PASS litex:' "$O/verify.log"
