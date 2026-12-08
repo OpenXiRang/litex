@@ -1,0 +1,7 @@
+ecosystem: litex
+ips:
+  - { name: litedram, bus: wishbone, category: memory }
+  - { name: liteeth, bus: wishbone, category: network }
+  - { name: litespi, bus: wishbone, category: storage }
+  - { name: litesdcard, bus: wishbone, category: storage }
+  - { name: csr_bank, bus: wishbone, category: periph }
