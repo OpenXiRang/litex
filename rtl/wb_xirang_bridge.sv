@@ -34,7 +34,13 @@ module wb_xirang_bridge #(
   logic [(DW/8)-1:0] sel_r;
   logic [DW-1:0] csr_mask;
 
-  assign csr_mask     = (CSR_DW >= DW) ? {DW{1'b1}} : {{(DW-CSR_DW){1'b0}}, {CSR_DW{1'b1}}};
+  generate
+    if (CSR_DW >= DW) begin : gen_full_mask
+      assign csr_mask = {DW{1'b1}};
+    end else begin : gen_part_mask
+      assign csr_mask = {{(DW-CSR_DW){1'b0}}, {CSR_DW{1'b1}}};
+    end
+  endgenerate
   assign xr_req_valid = (st == S_REQ);
   assign xr_req_write = wr_r;
   assign xr_req_addr  = adr_r;
